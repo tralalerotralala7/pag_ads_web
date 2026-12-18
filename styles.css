@@ -96,7 +96,7 @@ button { font: inherit; }
   background-image:
     linear-gradient(90deg, rgb(13 34 26 / 89%) 0%, rgb(13 34 26 / 68%) 47%, rgb(13 34 26 / 12%) 100%),
     linear-gradient(0deg, rgb(13 34 26 / 26%), transparent 55%),
-    url("assets/campo.svg");
+    url("assets/fotos/comercio-agroindustrial.jpeg");
   background-position: center, center, center 54%;
   background-size: cover;
   transform: scale(1.015);
@@ -269,6 +269,24 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 }
 .card-content > a:hover { background: var(--forest); color: white; }
 
+.gallery { padding-top: 105px; padding-bottom: 110px; }
+.gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+.gallery-heading .section-label { margin-bottom: 34px; }
+.gallery-heading h2 { margin-bottom: 0; }
+.gallery-heading h2 em { color: var(--moss); }
+.gallery-heading > p { max-width: 290px; margin: 0 0 7px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.gallery-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 220px 190px; gap: 14px; }
+.gallery-card { position: relative; overflow: hidden; margin: 0; background: var(--forest); }
+.gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .75s cubic-bezier(.2, .7, .2, 1); }
+.gallery-card:hover img { transform: scale(1.045); }
+.gallery-card::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(9 22 17 / 69%)); content: ""; pointer-events: none; }
+.gallery-card figcaption { position: absolute; z-index: 1; right: 17px; bottom: 15px; left: 17px; display: flex; justify-content: space-between; gap: 12px; color: white; font-size: 10px; }
+.gallery-card figcaption span:last-child { color: #e0c58f; font-size: 9px; }
+.gallery-office { grid-column: 1 / 6; grid-row: 1 / 3; }
+.gallery-port { grid-column: 6 / 10; grid-row: 1; }
+.gallery-buenos-aires { grid-column: 10 / 13; grid-row: 1; }
+.gallery-espana { grid-column: 6 / 13; grid-row: 2; }
+
 .network { overflow: hidden; background: var(--forest); color: white; }
 .network-inner { display: grid; min-height: 560px; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; padding-top: 90px; padding-bottom: 90px; }
 .section-label-light { margin-bottom: 65px; color: rgb(255 255 255 / 65%); }
@@ -289,12 +307,32 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .node-three { bottom: 5%; left: 50%; transform: translateX(-50%); }
 .node-four { top: 50%; left: -2%; transform: translateY(-50%); }
 
-.contact { display: flex; min-height: 350px; align-items: center; justify-content: space-between; gap: 35px; padding-top: 70px; padding-bottom: 70px; }
-.contact .eyebrow { margin-bottom: 18px; }
-.contact h2 { margin-bottom: 0; }
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 10%; padding-top: 100px; padding-bottom: 105px; }
+.contact-copy .section-label { margin-bottom: 37px; }
+.contact-copy .eyebrow { margin-bottom: 18px; }
+.contact-copy h2 { margin-bottom: 18px; }
+.contact-copy > p:not(.eyebrow) { max-width: 380px; margin-bottom: 30px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.contact-details { display: grid; gap: 15px; }
+.contact-method { display: flex; align-items: center; gap: 13px; width: fit-content; }
+.contact-method-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--moss); font-size: 16px; transition: background .2s, color .2s; }
+.contact-method:hover .contact-method-icon { background: var(--forest); color: white; }
+.contact-method > span:last-child { display: grid; gap: 3px; }
+.contact-method small { color: var(--muted); font-size: 9px; }
+.contact-method strong { color: var(--forest); font-size: 11px; font-weight: 700; }
+.contact-form { display: grid; gap: 19px; padding: 31px; border: 1px solid var(--line); background: #fffefa; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+.contact-form label { display: grid; gap: 8px; color: var(--ink); font-size: 10px; font-weight: 700; }
+.contact-form label > span { display: inline; color: var(--muted); font-weight: 400; }
+.contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 0; outline: none; background: var(--paper); color: var(--ink); font: 400 11px/1.6 var(--sans); transition: border-color .2s, box-shadow .2s; }
+.contact-form input { min-height: 43px; padding: 0 12px; }
+.contact-form textarea { min-height: 105px; padding: 11px 12px; resize: vertical; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #92978f; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgb(113 132 91 / 12%); }
 .button-green { min-width: 172px; background: var(--forest); color: white; }
 .button-green span { color: var(--gold); font-size: 17px; }
 .button-green:hover { background: var(--forest-light); }
+.contact-form .button { justify-self: start; border: 0; cursor: pointer; }
+.form-note { margin: -8px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
 
 .site-footer {
   display: flex;
@@ -311,6 +349,36 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .brand-footer .brand-name > span { font-size: 7px; }
 .site-footer > p, .footer-location, .copyright { margin: 0; color: rgb(255 255 255 / 58%); font-size: 9px; }
 .footer-location { color: rgb(255 255 255 / 76%); }
+
+@keyframes hero-image-reveal {
+  from { opacity: .7; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1.015); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.035); }
+}
+
+.hero-image { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-content .eyebrow, .hero h1, .hero-copy, .hero-actions { animation: rise-in .75s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-content .eyebrow { animation-delay: .12s; }
+.hero h1 { animation-delay: .22s; }
+.hero-copy { animation-delay: .34s; }
+.hero-actions { animation-delay: .46s; }
+.hero-note, .hero-index { animation: rise-in .7s .55s both; }
+.ring-one { animation: orbit-pulse 9s ease-in-out infinite; }
+.ring-two { animation: orbit-pulse 12s ease-in-out 1s infinite; }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.business-card:nth-child(2), .gallery-card:nth-child(2) { transition-delay: .1s; }
+.business-card:nth-child(3), .gallery-card:nth-child(3) { transition-delay: .2s; }
+.gallery-card:nth-child(4) { transition-delay: .3s; }
 
 @media (min-width: 1500px) {
   .section-wrap { padding-right: max(11.6%, calc((100% - 1180px) / 2)); padding-left: max(11.6%, calc((100% - 1180px) / 2)); }
@@ -360,7 +428,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
     background-image:
       linear-gradient(90deg, rgb(13 34 26 / 84%), rgb(13 34 26 / 42%)),
       linear-gradient(0deg, rgb(13 34 26 / 35%), transparent 60%),
-      url("assets/campo.svg");
+      url("assets/fotos/comercio-agroindustrial.jpeg");
     background-position: center, center, 57% center;
   }
   .hero-content { width: 88%; margin: 45px 0 0 7%; }
@@ -385,10 +453,18 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .card-content { min-height: 255px; padding: 23px 20px 34px; }
   .card-content h3 { font-size: 19px; }
   .card-content p { font-size: 10px; }
+  .gallery { padding-top: 80px; padding-bottom: 85px; }
+  .gallery-heading { display: block; margin-bottom: 30px; }
+  .gallery-heading .section-label { margin-bottom: 28px; }
+  .gallery-heading > p { margin-top: 17px; }
+  .gallery-grid { grid-template-rows: 190px 155px; gap: 10px; }
+  .gallery-card figcaption { right: 11px; bottom: 11px; left: 11px; font-size: 9px; }
   .network-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 78px; padding-bottom: 72px; }
   .section-label-light { margin-bottom: 45px; }
   .network-visual { width: min(380px, 90%); }
-  .contact { min-height: 0; align-items: flex-start; flex-direction: column; padding-top: 75px; padding-bottom: 75px; }
+  .contact { grid-template-columns: 1fr; gap: 32px; padding-top: 75px; padding-bottom: 75px; }
+  .contact-copy .section-label { margin-bottom: 28px; }
+  .contact-form { padding: 23px; }
   .site-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 30px 7%; }
   .site-footer > p { justify-self: end; text-align: right; }
   .copyright { justify-self: end; text-align: right; }
@@ -408,10 +484,17 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .card-content { min-height: 225px; }
   .network-visual { width: 100%; }
   .network-node { min-width: 77px; font-size: 8px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 170px); }
+  .gallery-office { grid-column: 1 / 3; grid-row: 1; }
+  .gallery-port { grid-column: 1; grid-row: 2; }
+  .gallery-buenos-aires { grid-column: 2; grid-row: 2; }
+  .gallery-espana { grid-column: 1 / 3; grid-row: 3; }
+  .form-row { grid-template-columns: 1fr; gap: 19px; }
   .site-footer { grid-template-columns: 1fr; gap: 16px; }
   .site-footer > p, .copyright { justify-self: start; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }

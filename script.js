@@ -15,3 +15,48 @@ primaryNav.addEventListener("click", (event) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const revealElements = document.querySelectorAll(
+  ".section-label, .intro-copy, .intro-photo, .business-heading, .business-card, " +
+  ".gallery-heading, .gallery-card, .network-copy, .network-visual, " +
+  ".contact-copy, .contact-form, .site-footer"
+);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}
+
+document.querySelector("#contact-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(event.currentTarget);
+  const message = [
+    `Hola, soy ${formData.get("name")}.`,
+    formData.get("company") && `Empresa: ${formData.get("company")}`,
+    `Correo: ${formData.get("email")}`,
+    formData.get("phone") && `Teléfono: ${formData.get("phone")}`,
+    "",
+    formData.get("message"),
+  ].filter(Boolean).join("\n");
+  const whatsappUrl = `https://wa.me/5491166196408?text=${encodeURIComponent(message)}`;
+  const whatsappWindow = window.open(whatsappUrl, "_blank");
+
+  if (whatsappWindow) {
+    whatsappWindow.opener = null;
+  } else {
+    window.location.assign(whatsappUrl);
+  }
+});
