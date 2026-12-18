@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#728f9a"/>
+      <stop offset=".48" stop-color="#d6b77d"/>
+      <stop offset="1" stop-color="#e7bd72"/>
+    </linearGradient>
+    <linearGradient id="field" x1="800" y1="490" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#667a4d"/>
+      <stop offset="1" stop-color="#233e2e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 345 -345 0 1190 380)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe9ad" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffe9ad" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#sun)" d="M0 0h1600v1000H0z"/>
+  <circle cx="1195" cy="373" r="110" fill="#f3d599" fill-opacity=".72"/>
+  <path fill="#667a4d" d="M0 560c218-86 426-81 645-15 253 77 512 46 955-96v551H0V560Z"/>
+  <path fill="#536b44" d="M0 665c291-81 535-62 786-3 241 56 484 40 814-85v423H0V665Z"/>
+  <path fill="url(#field)" d="M0 757c279-78 546-66 842-9 262 50 489 44 758-31v283H0V757Z"/>
+  <g stroke="#c6a45f" stroke-opacity=".62" stroke-width="8">
+    <path d="M-50 1000c231-103 481-179 747-243"/>
+    <path d="M130 1000c213-97 418-165 620-220"/>
+    <path d="M345 1000c187-80 355-142 527-182"/>
+    <path d="M587 1000c144-61 268-105 390-133"/>
+    <path d="M862 1000c90-37 171-65 246-81"/>
+    <path d="M1650 1000c-189-105-377-180-584-240"/>
+    <path d="M1470 1000c-168-93-322-157-490-207"/>
+    <path d="M1262 1000c-136-74-260-123-393-160"/>
+  </g>
+  <g stroke="#d5b66d" stroke-width="5" stroke-linecap="round">
+    <path d="M175 794v-87m0 22-18-22m18 39 20-23m-20 1-12-19"/>
+    <path d="M260 769v-115m0 29-19-25m19 44 22-27m-22 0-13-22"/>
+    <path d="M1370 772v-114m0 29-19-25m19 44 22-27m-22 0-13-22"/>
+    <path d="M1460 742v-89m0 23-17-21m17 39 21-25m-21 0-13-19"/>
+  </g>
+  <path fill="#172f25" fill-opacity=".12" d="M0 0h1600v1000H0z"/>
+</svg>
