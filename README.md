@@ -14,7 +14,7 @@ estático. La página y sus imágenes funcionan sin dependencias externas.
 - Tarjetas para exportación, importación y tecnología, e industrialización.
 - Galería de oficinas, puertos y sedes.
 - Formulario de contacto que prepara una consulta por WhatsApp y acceso telefónico.
-- Fondo gráfico azul sin fotografía pixelada en el encabezado.
+- Encabezado con la imagen de granos elegida y desenfoque suave sobre una paleta trigo.
 - Desplazamiento veloz y controlado desde todos los enlaces internos, barra de progreso y revelado escalonado que se repite al entrar y salir de cada sección.
 - La preferencia de movimiento reducido conserva transiciones breves sin desplazamiento visual.
 - Campos con etiquetas flotantes, subrayado expandible y realce animado al enfocarlos.
