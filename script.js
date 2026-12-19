@@ -21,7 +21,6 @@ const revealElements = document.querySelectorAll(
   ".gallery-heading, .gallery-card, .network-copy, .network-visual, " +
   ".contact-copy, .contact-form, .site-footer"
 );
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollProgressBar = document.querySelector("#scroll-progress-bar");
 let progressFrame = 0;
 
@@ -48,21 +47,18 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     event.preventDefault();
     menuToggle.setAttribute("aria-expanded", "false");
     primaryNav.classList.remove("is-open");
-    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
     target.focus({ preventScroll: true });
     history.pushState(null, "", link.getAttribute("href"));
   });
 });
 
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
   revealElements.forEach((element, index) => {
     element.style.setProperty("--reveal-delay", `${(index % 4) * 90}ms`);

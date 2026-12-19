@@ -15,7 +15,8 @@ estático. La página y sus imágenes funcionan sin dependencias externas.
 - Galería de oficinas, puertos y sedes.
 - Formulario de contacto que prepara una consulta por WhatsApp y acceso telefónico.
 - Fondo gráfico azul sin fotografía pixelada en el encabezado.
-- Desplazamiento suave, barra de progreso y revelado escalonado al recorrer la página; se respeta la preferencia de movimiento reducido.
+- Desplazamiento suave desde todos los enlaces internos, barra de progreso y revelado escalonado que se repite al entrar y salir de cada sección.
+- La preferencia de movimiento reducido conserva transiciones breves sin desplazamiento visual.
 - Campos con etiquetas flotantes, subrayado expandible y realce animado al enfocarlos.
 - Navegación móvil y diseño adaptable.
 

@@ -602,6 +602,6 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; filter: none; transform: none; }
+  .hero-image, .hero-image::before, .hero-image::after, .ring-one, .ring-two { animation: none !important; }
+  .reveal { filter: none; transform: none; transition: opacity .25s ease !important; transition-delay: 0ms !important; }
 }
