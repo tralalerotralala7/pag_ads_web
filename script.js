@@ -22,6 +22,23 @@ const revealElements = document.querySelectorAll(
   ".contact-copy, .contact-form, .site-footer"
 );
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollProgressBar = document.querySelector("#scroll-progress-bar");
+let progressFrame = 0;
+
+const updateScrollProgress = () => {
+  if (progressFrame) return;
+
+  progressFrame = window.requestAnimationFrame(() => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+    scrollProgressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    progressFrame = 0;
+  });
+};
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
@@ -47,7 +64,8 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
 
-  revealElements.forEach((element) => {
+  revealElements.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 90}ms`);
     element.classList.add("reveal");
     revealObserver.observe(element);
   });
