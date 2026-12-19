@@ -39,6 +39,76 @@ window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
+let activeScrollFrame = 0;
+let restoreScrollBehavior = null;
+let removeScrollInterrupts = () => {};
+
+const cancelScrollAnimation = () => {
+  if (!activeScrollFrame) return;
+
+  window.cancelAnimationFrame(activeScrollFrame);
+  activeScrollFrame = 0;
+  document.documentElement.style.scrollBehavior = restoreScrollBehavior;
+  removeScrollInterrupts();
+};
+
+const animateScrollTo = (target) => {
+  cancelScrollAnimation();
+
+  const root = document.documentElement;
+  const start = window.scrollY;
+  const scrollMargin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+  const destination = Math.max(
+    0,
+    Math.min(
+      root.scrollHeight - window.innerHeight,
+      target.getBoundingClientRect().top + start - scrollMargin
+    )
+  );
+  const distance = destination - start;
+
+  if (Math.abs(distance) < 2) return;
+
+  const duration = Math.min(850, Math.max(460, Math.abs(distance) * 0.32));
+  const startTime = performance.now();
+  restoreScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+
+  const interruptKeys = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
+  const handleKeydown = (event) => {
+    if (interruptKeys.has(event.key)) cancelScrollAnimation();
+  };
+  const interruptOptions = { passive: true };
+  window.addEventListener("wheel", cancelScrollAnimation, interruptOptions);
+  window.addEventListener("touchstart", cancelScrollAnimation, interruptOptions);
+  window.addEventListener("keydown", handleKeydown);
+  removeScrollInterrupts = () => {
+    window.removeEventListener("wheel", cancelScrollAnimation, interruptOptions);
+    window.removeEventListener("touchstart", cancelScrollAnimation, interruptOptions);
+    window.removeEventListener("keydown", handleKeydown);
+  };
+
+  const animate = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const easedProgress = progress < 0.5
+      ? 4 * progress ** 3
+      : 1 - ((-2 * progress + 2) ** 3) / 2;
+
+    window.scrollTo(0, start + distance * easedProgress);
+
+    if (progress < 1) {
+      activeScrollFrame = window.requestAnimationFrame(animate);
+      return;
+    }
+
+    activeScrollFrame = 0;
+    root.style.scrollBehavior = restoreScrollBehavior;
+    removeScrollInterrupts();
+  };
+
+  activeScrollFrame = window.requestAnimationFrame(animate);
+};
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = document.querySelector(link.getAttribute("href"));
@@ -47,7 +117,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     event.preventDefault();
     menuToggle.setAttribute("aria-expanded", "false");
     primaryNav.classList.remove("is-open");
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    animateScrollTo(target);
     target.focus({ preventScroll: true });
     history.pushState(null, "", link.getAttribute("href"));
   });
