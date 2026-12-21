@@ -92,7 +92,6 @@ main > section[id]:focus { outline: none; }
   height: 100%;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 1px 1px rgb(251 247 237 / 90%)) drop-shadow(0 0 8px rgb(251 247 237 / 48%));
 }
 
 .primary-nav { display: flex; align-items: center; gap: 38px; font-size: 13px; }
