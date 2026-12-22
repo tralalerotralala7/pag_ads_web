@@ -129,8 +129,11 @@ main > section[id]:focus { outline: none; }
 .hero-image-photo {
   position: absolute;
   inset: -18px;
-  background: url("assets/fotos/fondo-trigo.jpeg") center 48% / cover no-repeat;
-  filter: blur(4px) brightness(.53) saturate(.82);
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  background: url("ganado/WhatsApp%20Image%202026-12-21%20at%207.49.16%20PM.jpeg") center 48% / cover no-repeat;
+  object-fit: cover;
+  filter: blur(2px) brightness(.53) saturate(.82);
   transform: scale(1.045);
 }
 .hero-image::before, .hero-image::after {

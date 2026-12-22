@@ -1,5 +1,11 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
+const heroVideo = document.querySelector(".hero-image-photo");
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroVideo.autoplay = false;
+  heroVideo.pause();
+}
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
