@@ -126,14 +126,14 @@ main > section[id]:focus { outline: none; }
   background: linear-gradient(120deg, #493a26 0%, #6f5630 52%, #8b7145 100%);
   transform: scale(1.015);
 }
-.hero-image-photo {
+.hero-video {
   position: absolute;
   inset: -18px;
   width: calc(100% + 36px);
   height: calc(100% + 36px);
   background: url("ganado/WhatsApp%20Image%202026-12-21%20at%207.49.16%20PM.jpeg") center 48% / cover no-repeat;
   object-fit: cover;
-  filter: blur(2px) brightness(.53) saturate(.82);
+  filter: brightness(.53) saturate(.82);
   transform: scale(1.045);
 }
 .hero-image::before, .hero-image::after {
@@ -484,7 +484,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 
 .hero-image::before { animation: ambient-drift 18s ease-in-out infinite; }
 .hero-image::after { animation: ambient-drift 23s ease-in-out reverse infinite; }
-.hero-image-photo { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-video { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-image { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-content .eyebrow, .hero h1, .hero-copy, .hero-actions { animation: rise-in .75s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-content .eyebrow { animation-delay: .12s; }
@@ -609,6 +609,6 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-image, .hero-image-photo, .hero-image::before, .hero-image::after, .ring-one, .ring-two { animation: none !important; }
+  .hero-image, .hero-video, .hero-image::before, .hero-image::after, .ring-one, .ring-two { animation: none !important; }
   .reveal { filter: none; transform: none; transition: opacity .25s ease !important; transition-delay: 0ms !important; }
 }

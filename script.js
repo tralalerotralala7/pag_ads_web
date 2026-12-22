@@ -1,11 +1,22 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-const heroVideo = document.querySelector(".hero-image-photo");
+const heroVideo = document.querySelector(".hero-video");
+const heroVideoSources = [
+  "assets/ganado%202.mp4",
+  "assets/ganado%20campo.mp4",
+  "assets/ganado.mp4",
+  "assets/camiones.mp4",
+];
+let currentHeroVideo = 0;
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  heroVideo.autoplay = false;
-  heroVideo.pause();
-}
+heroVideo.addEventListener("ended", () => {
+  currentHeroVideo = (currentHeroVideo + 1) % heroVideoSources.length;
+  heroVideo.src = heroVideoSources[currentHeroVideo];
+
+  heroVideo.play().catch((error) => {
+    console.error("No se pudo reproducir el siguiente video del encabezado.", error);
+  });
+});
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
