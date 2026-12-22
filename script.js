@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
-const heroVideo = document.querySelector(".hero-video");
+const heroVideos = Array.from(document.querySelectorAll(".hero-video"));
 const heroVideoSources = [
   "assets/ganado%202.mp4",
   "assets/ganado%20campo.mp4",
@@ -8,15 +8,64 @@ const heroVideoSources = [
   "assets/camiones.mp4",
 ];
 let currentHeroVideo = 0;
+let activeHeroVideo = 0;
+let nextHeroVideo = 1;
+let isAdvancingHeroVideo = false;
 
-heroVideo.addEventListener("ended", () => {
-  currentHeroVideo = (currentHeroVideo + 1) % heroVideoSources.length;
-  heroVideo.src = heroVideoSources[currentHeroVideo];
+const prepareNextHeroVideo = () => {
+  const video = heroVideos[nextHeroVideo];
+  const sourceIndex = (currentHeroVideo + 1) % heroVideoSources.length;
 
-  heroVideo.play().catch((error) => {
+  video.src = heroVideoSources[sourceIndex];
+  video.load();
+};
+
+const waitForHeroVideo = (video) => {
+  if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    video.addEventListener("canplay", resolve, { once: true });
+    video.addEventListener("error", () => {
+      reject(video.error || new Error("No se pudo cargar el siguiente video del encabezado."));
+    }, { once: true });
+  });
+};
+
+const advanceHeroVideo = async () => {
+  if (isAdvancingHeroVideo) return;
+  isAdvancingHeroVideo = true;
+
+  const previousVideoIndex = activeHeroVideo;
+  const previousVideo = heroVideos[previousVideoIndex];
+  const nextVideo = heroVideos[nextHeroVideo];
+
+  try {
+    await waitForHeroVideo(nextVideo);
+    await nextVideo.play();
+    nextVideo.classList.add("is-visible");
+    previousVideo.classList.remove("is-visible");
+    activeHeroVideo = nextHeroVideo;
+    currentHeroVideo = (currentHeroVideo + 1) % heroVideoSources.length;
+    nextHeroVideo = previousVideoIndex;
+
+    await new Promise((resolve) => window.setTimeout(resolve, 350));
+    previousVideo.pause();
+    previousVideo.removeAttribute("src");
+    previousVideo.load();
+    prepareNextHeroVideo();
+  } catch (error) {
     console.error("No se pudo reproducir el siguiente video del encabezado.", error);
+  } finally {
+    isAdvancingHeroVideo = false;
+  }
+};
+
+heroVideos.forEach((video, index) => {
+  video.addEventListener("ended", () => {
+    if (index === activeHeroVideo) advanceHeroVideo();
   });
 });
+prepareNextHeroVideo();
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";

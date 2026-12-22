@@ -134,7 +134,10 @@ main > section[id]:focus { outline: none; }
   object-fit: cover;
   filter: brightness(.53) saturate(.82);
   transform: scale(1.045);
+  opacity: 0;
+  transition: opacity .35s ease;
 }
+.hero-video.is-visible { opacity: 1; }
 .hero-image::before, .hero-image::after {
   position: absolute;
   border: 1px solid rgb(255 255 255 / 11%);
@@ -483,7 +486,6 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 
 .hero-image::before { animation: ambient-drift 18s ease-in-out infinite; }
 .hero-image::after { animation: ambient-drift 23s ease-in-out reverse infinite; }
-.hero-video { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-image { animation: hero-image-reveal 1.5s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-content .eyebrow, .hero h1, .hero-copy, .hero-actions { animation: rise-in .75s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-content .eyebrow { animation-delay: .12s; }
