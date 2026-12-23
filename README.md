@@ -13,7 +13,7 @@ estático. La página y sus imágenes funcionan sin dependencias externas.
 - Presentación de ADS y sus mercados de operación.
 - Tarjetas para exportación, importación y tecnología, e industrialización.
 - Galería de oficinas, puertos y sedes.
-- Diagrama de red interactivo con paneles de información e imágenes para Campo, Industria, Mercados y Tecnología.
+- Diagrama de red interactivo, con botones y anillos destacados; cada etapa abre una ventana modal con imágenes y fondo desenfocado.
 - Formulario de contacto que prepara una consulta por WhatsApp y acceso telefónico.
 - Acceso directo a Gmail para contactar a ADS.
 - Encabezado que comienza directamente con un video portuario y alterna seis videos de puerto, cereales y ganado en silencio y a velocidad ligeramente aumentada.

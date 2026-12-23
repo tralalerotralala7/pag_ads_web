@@ -22,9 +22,7 @@ let isAdvancingHeroVideo = false;
 let activeNetworkNode = null;
 
 const closeNetworkPanel = () => {
-  networkNodes.forEach((node) => node.setAttribute("aria-expanded", "false"));
-  networkPanel.classList.remove("is-open");
-  networkPanel.hidden = true;
+  if (networkPanel.open) networkPanel.close();
 };
 
 networkVisual.addEventListener("click", (event) => {
@@ -32,14 +30,6 @@ networkVisual.addEventListener("click", (event) => {
   if (!selectedNode) return;
 
   const topic = selectedNode.dataset.networkTopic;
-  const isAlreadyOpen = !networkPanel.hidden
-    && selectedNode.getAttribute("aria-expanded") === "true";
-
-  if (isAlreadyOpen) {
-    closeNetworkPanel();
-    return;
-  }
-
   networkNodes.forEach((node) => {
     node.setAttribute("aria-expanded", String(node === selectedNode));
   });
@@ -48,27 +38,23 @@ networkVisual.addEventListener("click", (event) => {
     detail.hidden = detail.dataset.networkContent !== topic;
   });
 
-  networkPanel.hidden = false;
   networkPanel.classList.remove("is-open");
-  window.requestAnimationFrame(() => {
-    networkPanel.classList.add("is-open");
-    networkPanel.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "nearest",
-    });
-  });
+  if (!networkPanel.open) networkPanel.showModal();
+  window.requestAnimationFrame(() => networkPanel.classList.add("is-open"));
 });
 
 networkPanelClose.addEventListener("click", () => {
   closeNetworkPanel();
+});
+
+networkPanel.addEventListener("close", () => {
+  networkNodes.forEach((node) => node.setAttribute("aria-expanded", "false"));
+  networkPanel.classList.remove("is-open");
   activeNetworkNode?.focus();
 });
 
-networkPanel.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-
-  closeNetworkPanel();
-  activeNetworkNode?.focus();
+networkPanel.addEventListener("click", (event) => {
+  if (event.target === networkPanel) closeNetworkPanel();
 });
 
 const prepareHeroVideo = (slot, sourceIndex) => {
