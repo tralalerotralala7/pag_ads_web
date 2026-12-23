@@ -20,9 +20,20 @@ let activeHeroVideo = null;
 let nextHeroVideo = 0;
 let isAdvancingHeroVideo = false;
 let activeNetworkNode = null;
+let networkPanelCloseTimer = 0;
 
 const closeNetworkPanel = () => {
-  if (networkPanel.open) networkPanel.close();
+  if (!networkPanel.open || networkPanel.classList.contains("is-closing")) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    networkPanel.close();
+    return;
+  }
+
+  networkPanel.classList.add("is-closing");
+  networkPanelCloseTimer = window.setTimeout(() => {
+    if (networkPanel.open) networkPanel.close();
+  }, 300);
 };
 
 networkVisual.addEventListener("click", (event) => {
@@ -38,9 +49,9 @@ networkVisual.addEventListener("click", (event) => {
     detail.hidden = detail.dataset.networkContent !== topic;
   });
 
-  networkPanel.classList.remove("is-open");
+  window.clearTimeout(networkPanelCloseTimer);
+  networkPanel.classList.remove("is-closing");
   if (!networkPanel.open) networkPanel.showModal();
-  window.requestAnimationFrame(() => networkPanel.classList.add("is-open"));
 });
 
 networkPanelClose.addEventListener("click", () => {
@@ -48,9 +59,24 @@ networkPanelClose.addEventListener("click", () => {
 });
 
 networkPanel.addEventListener("close", () => {
+  window.clearTimeout(networkPanelCloseTimer);
+  networkPanelCloseTimer = 0;
   networkNodes.forEach((node) => node.setAttribute("aria-expanded", "false"));
-  networkPanel.classList.remove("is-open");
+  networkPanel.classList.remove("is-closing");
   activeNetworkNode?.focus();
+});
+
+networkPanel.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeNetworkPanel();
+});
+
+networkPanel.addEventListener("animationend", (event) => {
+  if (event.target === networkPanel && event.animationName === "network-dialog-out") {
+    window.clearTimeout(networkPanelCloseTimer);
+    networkPanelCloseTimer = 0;
+    if (networkPanel.open) networkPanel.close();
+  }
 });
 
 networkPanel.addEventListener("click", (event) => {
