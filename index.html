@@ -10,8 +10,8 @@
     >
     <title>ADS | Agroindustria que conecta</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=network-circular-buttons-info-v2-20261223">
-    <script src="script.js?v=network-circular-buttons-info-v2-20261223" defer></script>
+    <link rel="stylesheet" href="styles.css?v=network-flow-arrows-icons-v2-20261223">
+    <script src="script.js?v=network-flow-arrows-icons-v2-20261223" defer></script>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -225,11 +225,34 @@
           <div class="network-visual">
             <div class="network-ring ring-one"></div>
             <div class="network-ring ring-two"></div>
+            <svg class="network-flow" viewBox="0 0 500 500" aria-hidden="true">
+              <defs>
+                <marker id="network-flow-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+                  <path d="M 0 0 L 12 6 L 0 12 z"></path>
+                </marker>
+              </defs>
+              <path class="network-flow-segment" d="M 309.5 27.8 A 230 230 0 0 1 472.2 190.5"></path>
+              <path class="network-flow-segment" d="M 472.2 309.5 A 230 230 0 0 1 309.5 472.2"></path>
+              <path class="network-flow-segment" d="M 190.5 472.2 A 230 230 0 0 1 27.8 309.5"></path>
+              <path class="network-flow-segment" d="M 27.8 190.5 A 230 230 0 0 1 190.5 27.8"></path>
+            </svg>
             <div class="network-core"><span>ADS</span><small>RED INTEGRADA</small></div>
-            <button class="network-node node-one" type="button" data-network-topic="campo" aria-controls="network-panel" aria-expanded="false"><span>Campo</span></button>
-            <button class="network-node node-two" type="button" data-network-topic="industria" aria-controls="network-panel" aria-expanded="false"><span>Industria</span></button>
-            <button class="network-node node-three" type="button" data-network-topic="mercados" aria-controls="network-panel" aria-expanded="false"><span>Mercados</span></button>
-            <button class="network-node node-four" type="button" data-network-topic="tecnologia" aria-controls="network-panel" aria-expanded="false"><span>Tecnología</span></button>
+            <button class="network-node node-one" type="button" data-network-topic="campo" aria-controls="network-panel" aria-expanded="false">
+              <svg class="network-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-7 4-12 12-15 1 8-2 13-9 14M5 19l9-9M15 5l4 1-1 4"></path></svg>
+              <span>Campo</span>
+            </button>
+            <button class="network-node node-two" type="button" data-network-topic="industria" aria-controls="network-panel" aria-expanded="false">
+              <svg class="network-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l7 4V9l7 4V5h4v15H3ZM6 17h2m3 0h2m3 0h2m-7-8V4h4v7"></path></svg>
+              <span>Industria</span>
+            </button>
+            <button class="network-node node-three" type="button" data-network-topic="mercados" aria-controls="network-panel" aria-expanded="false">
+              <svg class="network-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h4v8m4 0V8h4v12m4 0V4h2v16M3 20h19M4 8l6-4 4 2 6-4"></path></svg>
+              <span>Mercados</span>
+            </button>
+            <button class="network-node node-four" type="button" data-network-topic="tecnologia" aria-controls="network-panel" aria-expanded="false">
+              <svg class="network-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm3 4h4v4h-4z"></path></svg>
+              <span>Tecnología</span>
+            </button>
           </div>
           <dialog class="network-panel" id="network-panel" aria-label="Información sobre nuestra red">
             <div class="network-panel-heading">
