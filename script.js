@@ -1,5 +1,10 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector("#primary-nav");
+const networkVisual = document.querySelector(".network-visual");
+const networkPanel = document.querySelector("#network-panel");
+const networkNodes = Array.from(document.querySelectorAll("[data-network-topic]"));
+const networkDetails = Array.from(document.querySelectorAll("[data-network-content]"));
+const networkPanelClose = document.querySelector(".network-panel-close");
 const heroVideos = Array.from(document.querySelectorAll(".hero-video"));
 const heroVideoSources = [
   "assets/WhatsApp%20Video%202026-12-22%20at%204.46.51%20PM.mp4",
@@ -14,6 +19,57 @@ let currentHeroVideo = 0;
 let activeHeroVideo = null;
 let nextHeroVideo = 0;
 let isAdvancingHeroVideo = false;
+let activeNetworkNode = null;
+
+const closeNetworkPanel = () => {
+  networkNodes.forEach((node) => node.setAttribute("aria-expanded", "false"));
+  networkPanel.classList.remove("is-open");
+  networkPanel.hidden = true;
+};
+
+networkVisual.addEventListener("click", (event) => {
+  const selectedNode = event.target.closest("[data-network-topic]");
+  if (!selectedNode) return;
+
+  const topic = selectedNode.dataset.networkTopic;
+  const isAlreadyOpen = !networkPanel.hidden
+    && selectedNode.getAttribute("aria-expanded") === "true";
+
+  if (isAlreadyOpen) {
+    closeNetworkPanel();
+    return;
+  }
+
+  networkNodes.forEach((node) => {
+    node.setAttribute("aria-expanded", String(node === selectedNode));
+  });
+  activeNetworkNode = selectedNode;
+  networkDetails.forEach((detail) => {
+    detail.hidden = detail.dataset.networkContent !== topic;
+  });
+
+  networkPanel.hidden = false;
+  networkPanel.classList.remove("is-open");
+  window.requestAnimationFrame(() => {
+    networkPanel.classList.add("is-open");
+    networkPanel.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest",
+    });
+  });
+});
+
+networkPanelClose.addEventListener("click", () => {
+  closeNetworkPanel();
+  activeNetworkNode?.focus();
+});
+
+networkPanel.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  closeNetworkPanel();
+  activeNetworkNode?.focus();
+});
 
 const prepareHeroVideo = (slot, sourceIndex) => {
   const video = heroVideos[slot];

@@ -10,8 +10,8 @@
     >
     <title>ADS | Agroindustria que conecta</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=hero-video-matched-banners-20261222">
-    <script src="script.js?v=hero-video-matched-banners-20261222" defer></script>
+    <link rel="stylesheet" href="styles.css?v=interactive-network-gmail-20261223">
+    <script src="script.js?v=interactive-network-gmail-20261223" defer></script>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -222,14 +222,64 @@
               cumplimiento en cada etapa.
             </p>
           </div>
-          <div class="network-visual" aria-hidden="true">
+          <div class="network-visual">
             <div class="network-ring ring-one"></div>
             <div class="network-ring ring-two"></div>
             <div class="network-core"><span>ADS</span><small>RED INTEGRADA</small></div>
-            <span class="network-node node-one">Campo</span>
-            <span class="network-node node-two">Industria</span>
-            <span class="network-node node-three">Mercados</span>
-            <span class="network-node node-four">Tecnología</span>
+            <button class="network-node node-one" type="button" data-network-topic="campo" aria-controls="network-panel" aria-expanded="false">Campo</button>
+            <button class="network-node node-two" type="button" data-network-topic="industria" aria-controls="network-panel" aria-expanded="false">Industria</button>
+            <button class="network-node node-three" type="button" data-network-topic="mercados" aria-controls="network-panel" aria-expanded="false">Mercados</button>
+            <button class="network-node node-four" type="button" data-network-topic="tecnologia" aria-controls="network-panel" aria-expanded="false">Tecnología</button>
+          </div>
+          <div class="network-panel" id="network-panel" hidden>
+            <div class="network-panel-heading">
+              <p class="eyebrow">Conocé cada etapa</p>
+              <button class="network-panel-close" type="button" aria-label="Cerrar información">×</button>
+            </div>
+            <article class="network-detail" data-network-content="campo" hidden>
+              <div class="network-detail-copy">
+                <span class="card-kicker">Producción agropecuaria</span>
+                <h3>Campo</h3>
+                <p>El trabajo comienza en el origen: acompañamos la producción ganadera y agrícola, conectando productores con herramientas, insumos y una cadena comercial trazable.</p>
+              </div>
+              <div class="network-detail-gallery">
+                <img src="ganado/WhatsApp%20Image%202026-12-21%20at%207.49.16%20PM.jpeg" alt="Ganado en un establecimiento rural">
+                <img src="ganado/WhatsApp%20Image%202026-12-21%20at%207.49.17%20PM%20(3).jpeg" alt="Vacas en un campo argentino">
+              </div>
+            </article>
+            <article class="network-detail" data-network-content="industria" hidden>
+              <div class="network-detail-copy">
+                <span class="card-kicker">Procesamiento y valor agregado</span>
+                <h3>Industria</h3>
+                <p>Articulamos producción, acondicionamiento e industrialización en origen para sumar valor a los productos agropecuarios y responder a las necesidades de cada operación.</p>
+              </div>
+              <div class="network-detail-gallery">
+                <img src="assets/fotos/commodities-exportacion.jpeg" alt="Descarga de granos en una planta de acopio">
+                <img src="cereales/WhatsApp%20Image%202026-12-21%20at%207.42.14%20PM%20(1).jpeg" alt="Mercadería agrícola almacenada y preparada para su distribución">
+              </div>
+            </article>
+            <article class="network-detail" data-network-content="mercados" hidden>
+              <div class="network-detail-copy">
+                <span class="card-kicker">Comercio exterior</span>
+                <h3>Mercados</h3>
+                <p>Vinculamos la oferta argentina con destinos internacionales mediante operaciones de exportación, logística y relaciones comerciales en mercados estratégicos.</p>
+              </div>
+              <div class="network-detail-gallery">
+                <img src="assets/fotos/buque-portacontenedores.jpeg" alt="Buque de carga en una terminal portuaria">
+                <img src="assets/fotos/terminal-puerto-retiro.jpeg" alt="Terminal portuaria de Buenos Aires">
+              </div>
+            </article>
+            <article class="network-detail" data-network-content="tecnologia" hidden>
+              <div class="network-detail-copy">
+                <span class="card-kicker">Equipamiento e innovación</span>
+                <h3>Tecnología</h3>
+                <p>Facilitamos el acceso a maquinaria, equipamiento e insumos para el campo y la industria, integrando proveedores internacionales con las necesidades de cada proyecto.</p>
+              </div>
+              <div class="network-detail-gallery">
+                <img src="assets/fotos/comercio-agroindustrial.jpeg" alt="Tecnología e integración en el comercio agroindustrial">
+                <img src="cereales/WhatsApp%20Image%202026-12-21%20at%207.42.14%20PM%20(1).jpeg" alt="Equipamiento utilizado en la logística de productos agrícolas">
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -248,6 +298,10 @@
             <a class="contact-method" href="https://wa.me/5491166196408" target="_blank" rel="noopener noreferrer">
               <span class="contact-method-icon whatsapp-icon" aria-hidden="true">WA</span>
               <span><small>Escribinos por WhatsApp</small><strong>Iniciar conversación</strong></span>
+            </a>
+            <a class="contact-method" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=karinatraglia%40gmail.com" target="_blank" rel="noopener noreferrer">
+              <span class="contact-method-icon gmail-icon" aria-hidden="true">G</span>
+              <span><small>Escribinos por Gmail</small><strong>karinatraglia@gmail.com</strong></span>
             </a>
           </div>
         </div>
