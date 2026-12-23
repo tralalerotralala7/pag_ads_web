@@ -25,15 +25,10 @@ let networkPanelCloseTimer = 0;
 const closeNetworkPanel = () => {
   if (!networkPanel.open || networkPanel.classList.contains("is-closing")) return;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    networkPanel.close();
-    return;
-  }
-
   networkPanel.classList.add("is-closing");
   networkPanelCloseTimer = window.setTimeout(() => {
     if (networkPanel.open) networkPanel.close();
-  }, 300);
+  }, 500);
 };
 
 networkVisual.addEventListener("click", (event) => {
@@ -72,7 +67,10 @@ networkPanel.addEventListener("cancel", (event) => {
 });
 
 networkPanel.addEventListener("animationend", (event) => {
-  if (event.target === networkPanel && event.animationName === "network-dialog-out") {
+  if (
+    event.target === networkPanel &&
+    ["network-dialog-out", "network-dialog-fade-out"].includes(event.animationName)
+  ) {
     window.clearTimeout(networkPanelCloseTimer);
     networkPanelCloseTimer = 0;
     if (networkPanel.open) networkPanel.close();
