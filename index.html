@@ -10,7 +10,7 @@
     >
     <title>ADS | Agroindustria que conecta</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=network-panel-tech-images-border-bands-20261224">
+    <link rel="stylesheet" href="styles.css?v=network-panel-reference-corners-20261224">
     <script src="script.js?v=network-photos-arrows-logo-20261223" defer></script>
   </head>
   <body>
@@ -282,6 +282,40 @@
             </button>
           </div>
           <dialog class="network-panel" id="network-panel" aria-label="Información sobre nuestra red">
+            <svg class="network-panel-corner network-panel-corner-top" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="panel-green-top" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#244b20"></stop>
+                  <stop offset=".55" stop-color="#315a25"></stop>
+                  <stop offset="1" stop-color="#173c1b"></stop>
+                </linearGradient>
+                <linearGradient id="panel-brown-top" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e5d0a6"></stop>
+                  <stop offset=".5" stop-color="#b4915d"></stop>
+                  <stop offset="1" stop-color="#806035"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M105 0H600V285C470 250 330 60 105 0Z" fill="url(#panel-brown-top)"></path>
+              <path d="M105 0H600V268C470 232 330 43 105 0Z" fill="#fff"></path>
+              <path d="M105 0H600V245C470 209 330 22 105 0Z" fill="url(#panel-green-top)"></path>
+            </svg>
+            <svg class="network-panel-corner network-panel-corner-bottom" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="panel-green-bottom" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#173c1b"></stop>
+                  <stop offset=".55" stop-color="#315a25"></stop>
+                  <stop offset="1" stop-color="#244b20"></stop>
+                </linearGradient>
+                <linearGradient id="panel-brown-bottom" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#806035"></stop>
+                  <stop offset=".5" stop-color="#b4915d"></stop>
+                  <stop offset="1" stop-color="#e5d0a6"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M0 300H600V72C430 100 260 260 0 300Z" fill="url(#panel-brown-bottom)"></path>
+              <path d="M0 300H600V87C430 115 260 272 0 300Z" fill="#fff"></path>
+              <path d="M0 300H600V105C430 133 260 286 0 300Z" fill="url(#panel-green-bottom)"></path>
+            </svg>
             <div class="network-panel-heading">
               <p class="eyebrow">Conocé cada etapa</p>
               <button class="network-panel-close" type="button" aria-label="Cerrar información">×</button>
