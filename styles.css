@@ -239,12 +239,13 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   position: relative;
   display: grid;
   min-height: 750px;
-  grid-template-columns: minmax(100px, .7fr) 1.2fr 1fr;
+  grid-template-columns: 1.08fr .92fr;
   align-items: center;
-  gap: 6%;
+  gap: 8%;
   padding-top: 125px;
   padding-bottom: 125px;
 }
+.intro > .section-label { grid-column: 1; grid-row: 1; }
 .section-label {
   align-self: start;
   display: flex;
@@ -252,13 +253,13 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
   gap: 12px;
   padding-top: 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .11em;
   text-transform: uppercase;
 }
 .eyebrow-dark { color: var(--moss); }
-.intro-copy { padding-top: 12px; }
+.intro-copy { grid-column: 1; grid-row: 1; padding-top: 52px; }
 h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; letter-spacing: -.055em; line-height: 1.12; }
 .intro h2 em, .business h2 em, .contact h2 em { color: var(--moss); }
 .intro-copy > p:not(.eyebrow) { margin-bottom: 17px; color: #68716a; font-size: 13px; line-height: 1.85; }
@@ -279,7 +280,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .promise-mark { display: grid; width: 23px; height: 23px; flex: 0 0 23px; place-items: center; border-radius: 50%; background: #efe4cf; color: var(--blue-violet); font-size: 13px; }
 .text-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 12px; color: var(--forest); font-size: 11px; font-weight: 700; }
 .text-link span { color: var(--moss); font-size: 17px; }
-.intro-photo { position: relative; z-index: 1; align-self: center; margin: 0; }
+.intro-photo { position: relative; z-index: 1; grid-column: 2; grid-row: 1; align-self: center; width: 100%; margin: 0; }
 .intro-photo img { height: 420px; object-fit: cover; }
 .intro-photo figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; color: var(--muted); font-size: 9px; }
 .intro-stamp {
@@ -366,13 +367,12 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 
 .network { position: relative; isolation: isolate; overflow: hidden; background: var(--forest); color: white; }
 .network::before { position: absolute; z-index: -1; inset: -6px; background: linear-gradient(115deg, rgb(18 42 29 / 78%), rgb(25 49 35 / 68%)), url("cereales/WhatsApp%20Image%202026-12-21%20at%207.42.14%20PM%20(4).jpeg") center 52% / cover no-repeat; content: ""; filter: blur(2px); pointer-events: none; }
-.network-inner { position: relative; z-index: 1; display: grid; min-height: 620px; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 8%; padding-top: 99px; padding-bottom: 99px; }
+.network-inner { position: relative; z-index: 1; display: grid; min-height: 640px; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 8%; padding-top: 102px; padding-bottom: 102px; }
 .section-label-light { margin-bottom: 65px; color: rgb(255 255 255 / 65%); }
-.network-copy .section-label { font-size: 11px; }
-.network-copy .eyebrow { margin-bottom: 17px; font-size: 11px; }
-.network-copy h2 { margin-bottom: 22px; font-size: clamp(40px, 4.55vw, 60px); }
-.network-copy > p:last-child { max-width: 520px; margin-bottom: 0; color: rgb(255 255 255 / 67%); font-size: 13px; line-height: 1.9; }
-.network-visual { position: relative; width: min(550px, 100%); aspect-ratio: 1; justify-self: center; }
+.network-copy .eyebrow { margin-bottom: 18px; font-size: 12px; }
+.network-copy h2 { margin-bottom: 23px; font-size: clamp(42px, 4.7vw, 62px); }
+.network-copy > p:last-child { max-width: 540px; margin-bottom: 0; color: rgb(255 255 255 / 67%); font-size: 14px; line-height: 1.9; }
+.network-visual { position: relative; width: min(570px, 100%); aspect-ratio: 1; justify-self: center; }
 .network-ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; background: conic-gradient(from -38deg, #d8bc86 0deg 118deg, #38613b 118deg 238deg, #d8bc86 238deg 310deg, #38613b 310deg 360deg); -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); transform: translate(-50%, -50%); }
 .ring-one { width: 60%; aspect-ratio: 1; box-shadow: 0 0 15px rgb(228 194 122 / 14%), 0 0 22px rgb(42 82 46 / 16%); }
 .network-flow { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -589,7 +589,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .site-header { padding-right: 5%; padding-left: 5%; }
   .primary-nav { gap: 23px; }
   .section-wrap { padding-right: 7%; padding-left: 7%; }
-  .intro { grid-template-columns: .55fr 1.2fr 1fr; gap: 4%; }
+  .intro { grid-template-columns: 1.08fr .92fr; gap: 6%; }
   .intro-stamp { right: calc(7% + 13px); }
   .site-footer { padding-right: 5%; padding-left: 5%; }
 }
@@ -635,9 +635,9 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .hero-index { right: 7%; bottom: 24px; }
   .section-wrap { padding-right: 7%; padding-left: 7%; }
   .intro { min-height: 0; grid-template-columns: 1fr 1fr; gap: 28px 7%; padding-top: 85px; padding-bottom: 100px; }
-  .intro > .section-label { grid-column: 1 / -1; }
-  .intro-copy { grid-column: 1 / -1; padding-top: 0; }
-  .intro-photo { grid-column: 1 / -1; width: 88%; justify-self: end; }
+  .intro > .section-label { grid-column: 1 / -1; grid-row: auto; }
+  .intro-copy { grid-column: 1 / -1; grid-row: auto; padding-top: 0; }
+  .intro-photo { grid-column: 1 / -1; grid-row: auto; width: 88%; justify-self: end; }
   .intro-photo img { height: 350px; }
   .intro-stamp { right: auto; bottom: 64px; left: 5%; transform: none; }
   .business { padding-top: 80px; padding-bottom: 85px; }
@@ -671,7 +671,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .network-detail[data-network-content="campo"] .network-detail-gallery,
   .network-detail[data-network-content="mercados"] .network-detail-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .section-label-light { margin-bottom: 45px; }
-  .network-visual { width: min(462px, 100%); }
+  .network-visual { width: min(480px, 100%); }
   .contact { grid-template-columns: 1fr; gap: 32px; padding-top: 75px; padding-bottom: 75px; }
   .contact-copy .section-label { margin-bottom: 28px; }
   .contact-form { padding: 23px; }
@@ -694,7 +694,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .business-card { display: block; }
   .card-image img { height: 215px; min-height: 0; }
   .card-content { min-height: 225px; }
-  .network-visual { width: min(364px, 110%); }
+  .network-visual { width: min(380px, 110%); }
   .network-core { width: 123px; height: 123px; }
   .network-node { min-width: 90px; min-height: 42px; padding: 0 8px; font-size: 9px; }
   .network-panel { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; border-radius: 18px; }
