@@ -367,13 +367,15 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 
 .network { position: relative; isolation: isolate; overflow: hidden; background: var(--forest); color: white; }
 .network::before { position: absolute; z-index: -1; inset: -6px; background: linear-gradient(115deg, rgb(18 42 29 / 78%), rgb(25 49 35 / 68%)), url("cereales/WhatsApp%20Image%202026-12-21%20at%207.42.14%20PM%20(4).jpeg") center 52% / cover no-repeat; content: ""; filter: blur(2px); pointer-events: none; }
-.network-inner { position: relative; z-index: 1; display: grid; min-height: 560px; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; padding-top: 90px; padding-bottom: 90px; }
+.network-inner { position: relative; z-index: 1; display: grid; min-height: 620px; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 8%; padding-top: 99px; padding-bottom: 99px; }
 .section-label-light { margin-bottom: 65px; color: rgb(255 255 255 / 65%); }
 .section-label-light span { color: var(--gold); }
-.network-copy .eyebrow { margin-bottom: 16px; }
-.network-copy h2 { margin-bottom: 20px; font-size: clamp(37px, 4.2vw, 55px); }
-.network-copy > p:last-child { max-width: 480px; margin-bottom: 0; color: rgb(255 255 255 / 67%); font-size: 12px; line-height: 1.9; }
-.network-visual { position: relative; width: min(500px, 100%); aspect-ratio: 1; justify-self: center; }
+.network-copy .section-label { font-size: 11px; }
+.network-copy .section-label span { font-size: 12px; }
+.network-copy .eyebrow { margin-bottom: 17px; font-size: 11px; }
+.network-copy h2 { margin-bottom: 22px; font-size: clamp(40px, 4.55vw, 60px); }
+.network-copy > p:last-child { max-width: 520px; margin-bottom: 0; color: rgb(255 255 255 / 67%); font-size: 13px; line-height: 1.9; }
+.network-visual { position: relative; width: min(550px, 100%); aspect-ratio: 1; justify-self: center; }
 .network-ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; background: conic-gradient(from -38deg, #d8bc86 0deg 118deg, #38613b 118deg 238deg, #d8bc86 238deg 310deg, #38613b 310deg 360deg); -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); transform: translate(-50%, -50%); }
 .ring-one { width: 60%; aspect-ratio: 1; box-shadow: 0 0 15px rgb(228 194 122 / 14%), 0 0 22px rgb(42 82 46 / 16%); }
 .network-flow { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -395,7 +397,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .network-visual[data-selected-topic="industria"] .network-spoke[data-network-links="industria"],
 .network-visual[data-selected-topic="mercados"] .network-spoke[data-network-links="mercados"],
 .network-visual[data-selected-topic="tecnologia"] .network-spoke[data-network-links="tecnologia"] { opacity: 1; stroke: #ead7ae; filter: drop-shadow(0 0 4px rgb(228 194 122 / 54%)); }
-.network-core { --network-core-glow: rgb(143 236 65 / 24%); position: absolute; z-index: 3; top: 50%; left: 50%; display: grid; width: 140px; height: 140px; place-items: center; overflow: hidden; border: 2px solid var(--gold); border-radius: 50%; background: radial-gradient(circle at 34% 24%, #187626 0, #075018 58%, #022b0d 100%); box-shadow: 0 0 0 3px #17601b, 0 0 0 7px var(--gold), 0 0 18px var(--network-core-glow), 0 12px 34px rgb(22 28 22 / 32%); transform: translate(-50%, -50%); transition: box-shadow .5s ease; }
+.network-core { --network-core-glow: rgb(143 236 65 / 24%); position: absolute; z-index: 3; top: 50%; left: 50%; display: grid; width: 154px; height: 154px; place-items: center; overflow: hidden; border: 2px solid var(--gold); border-radius: 50%; background: radial-gradient(circle at 34% 24%, #187626 0, #075018 58%, #022b0d 100%); box-shadow: 0 0 0 3px #17601b, 0 0 0 7px var(--gold), 0 0 18px var(--network-core-glow), 0 12px 34px rgb(22 28 22 / 32%); transform: translate(-50%, -50%); transition: box-shadow .5s ease; }
 .network-visual[data-selected-topic="campo"] .network-core { --network-core-glow: rgb(143 194 105 / 34%); }
 .network-visual[data-selected-topic="industria"] .network-core { --network-core-glow: rgb(196 160 104 / 32%); }
 .network-visual[data-selected-topic="mercados"] .network-core { --network-core-glow: rgb(228 194 122 / 34%); }
@@ -403,10 +405,10 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .network-core-brand { position: relative; z-index: 1; display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 18px 8px; text-align: center; }
 .network-core-leaf { position: relative; display: block; width: 18px; height: 12px; margin-bottom: 1px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, #e6ff43, #65d523 72%); box-shadow: 0 1px 5px rgb(0 0 0 / 35%); transform: rotate(-18deg); }
 .network-core-leaf::after { position: absolute; top: 5px; left: 3px; width: 13px; height: 1px; background: rgb(20 91 14 / 88%); content: ""; transform: rotate(-17deg); }
-.network-core-brand strong { color: #fff; font-size: 30px; font-weight: 800; letter-spacing: -.075em; line-height: .9; text-shadow: 0 2px 8px rgb(0 0 0 / 38%); }
-.network-core-brand small { color: #f1ffe4; font-size: 6px; font-weight: 700; letter-spacing: .14em; white-space: nowrap; }
-.network-core-fields { width: 72%; height: 11px; margin-top: 2px; border-top: 2px solid #d7f13a; background: repeating-linear-gradient(172deg, transparent 0 3px, rgb(116 221 30 / 92%) 4px 5px); clip-path: ellipse(50% 100% at 50% 100%); }
-.network-node { position: absolute; z-index: 2; display: grid; width: clamp(76px, 19%, 96px); aspect-ratio: 1; align-content: center; justify-items: center; overflow: hidden; padding: 0; border: 2px solid white; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #355744, #203d30 72%); box-shadow: 0 0 0 3px rgb(228 194 122 / 62%), 0 0 0 6px rgb(255 255 255 / 9%), 0 8px 24px rgb(22 28 22 / 28%); color: white; cursor: pointer; font: inherit; font-size: 10px; font-weight: 600; text-align: center; transition: border-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out, opacity .2s ease-out; }
+.network-core-brand strong { color: #fff; font-size: 33px; font-weight: 800; letter-spacing: -.075em; line-height: .9; text-shadow: 0 2px 8px rgb(0 0 0 / 38%); }
+.network-core-brand small { color: #f1ffe4; font-size: 6.5px; font-weight: 700; letter-spacing: .14em; white-space: nowrap; }
+.network-core-fields { width: 72%; height: 12px; margin-top: 2px; border-top: 2px solid #d7f13a; background: repeating-linear-gradient(172deg, transparent 0 3px, rgb(116 221 30 / 92%) 4px 5px); clip-path: ellipse(50% 100% at 50% 100%); }
+.network-node { position: absolute; z-index: 2; display: grid; width: clamp(90px, 19%, 106px); aspect-ratio: 1; align-content: center; justify-items: center; overflow: hidden; padding: 0; border: 2px solid white; border-radius: 50%; background: radial-gradient(circle at 34% 24%, #355744, #203d30 72%); box-shadow: 0 0 0 3px rgb(228 194 122 / 62%), 0 0 0 6px rgb(255 255 255 / 9%), 0 8px 24px rgb(22 28 22 / 28%); color: white; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; text-align: center; transition: border-color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out, opacity .2s ease-out; }
 .network-node::before { position: absolute; z-index: 0; inset: 0; border-radius: inherit; background: radial-gradient(circle at 35% 25%, #426e55, #244536 72%); content: ""; opacity: 0; pointer-events: none; transition: opacity .2s ease-out; }
 .network-visual[data-selected-topic] .network-node:not([aria-expanded="true"]) { opacity: .68; }
 .network-node-icon { position: relative; z-index: 1; display: grid; width: 46%; aspect-ratio: 1; place-items: center; margin-top: -5px; color: white; filter: drop-shadow(0 1px 4px rgb(0 0 0 / 38%)); }
@@ -672,7 +674,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .network-detail[data-network-content="campo"] .network-detail-gallery,
   .network-detail[data-network-content="mercados"] .network-detail-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .section-label-light { margin-bottom: 45px; }
-  .network-visual { width: min(420px, 94%); }
+  .network-visual { width: min(462px, 100%); }
   .contact { grid-template-columns: 1fr; gap: 32px; padding-top: 75px; padding-bottom: 75px; }
   .contact-copy .section-label { margin-bottom: 28px; }
   .contact-form { padding: 23px; }
@@ -695,9 +697,9 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
   .business-card { display: block; }
   .card-image img { height: 215px; min-height: 0; }
   .card-content { min-height: 225px; }
-  .network-visual { width: 100%; }
-  .network-core { width: 112px; height: 112px; }
-  .network-node { min-width: 82px; min-height: 42px; padding: 0 8px; font-size: 8px; }
+  .network-visual { width: min(364px, 110%); }
+  .network-core { width: 123px; height: 123px; }
+  .network-node { min-width: 90px; min-height: 42px; padding: 0 8px; font-size: 9px; }
   .network-panel { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; border-radius: 18px; }
   .network-detail-gallery { gap: 8px; }
   .network-detail-gallery img { border-radius: 9px; }
