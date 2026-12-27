@@ -380,6 +380,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 .network-flow-segment { fill: none; stroke: rgb(250 249 241 / 76%); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 14 11; filter: drop-shadow(0 0 3px rgb(255 255 255 / 28%)); animation: network-flow-motion 20s linear infinite; transition: opacity .3s, stroke .3s, filter .3s; }
 .network-flow-arrows { transform-box: view-box; transform-origin: center; animation: network-flow-arrows-clockwise 28s linear infinite; }
 .network-flow-arrowhead { fill: #f7f5eb; filter: drop-shadow(0 0 3px rgb(255 255 255 / 42%)); }
+.network-flow-arrowhead-accent { fill: #e4c27a; filter: drop-shadow(0 0 3px rgb(228 194 122 / 72%)); }
 .network-flow-dot { fill: #e4c27a; filter: drop-shadow(0 0 3px rgb(228 194 122 / 72%)); stroke: #244b34; stroke-width: 1.25; }
 @keyframes network-flow-motion { to { stroke-dashoffset: -50; } }
 @keyframes network-flow-arrows-clockwise { to { transform: rotate(360deg); } }
