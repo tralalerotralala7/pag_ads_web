@@ -706,7 +706,7 @@ h2 { margin-bottom: 22px; font-size: clamp(34px, 4vw, 52px); font-weight: 500; l
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-image, .hero-video, .hero-image::before, .hero-image::after, .ring-one, .network-flow-arrows { animation: none !important; }
+  .hero-image, .hero-video, .hero-image::before, .hero-image::after { animation: none !important; }
   .network-flow-segment { animation: none !important; }
   .network-flow-dot { visibility: hidden; }
   .network-core, .network-node, .network-flow-segment { transition: none !important; }
