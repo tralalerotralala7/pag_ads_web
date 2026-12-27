@@ -36,6 +36,7 @@ networkVisual.addEventListener("click", (event) => {
   if (!selectedNode) return;
 
   const topic = selectedNode.dataset.networkTopic;
+  networkVisual.dataset.selectedTopic = topic;
   networkNodes.forEach((node) => {
     node.setAttribute("aria-expanded", String(node === selectedNode));
   });
@@ -57,6 +58,7 @@ networkPanel.addEventListener("close", () => {
   window.clearTimeout(networkPanelCloseTimer);
   networkPanelCloseTimer = 0;
   networkNodes.forEach((node) => node.setAttribute("aria-expanded", "false"));
+  delete networkVisual.dataset.selectedTopic;
   networkPanel.classList.remove("is-closing");
   activeNetworkNode?.focus();
 });

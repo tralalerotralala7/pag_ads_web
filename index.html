@@ -10,8 +10,8 @@
     >
     <title>ADS | Agroindustria que conecta</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=markets-field-solid-arrow-20261227">
-    <script src="script.js?v=network-photos-arrows-logo-20261223" defer></script>
+    <link rel="stylesheet" href="styles.css?v=network-refinement-20261227">
+    <script src="script.js?v=network-refinement-20261227" defer></script>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -230,10 +230,22 @@
                   <path d="M 0 0 L 18 9 L 0 18 z"></path>
                 </marker>
               </defs>
-              <path class="network-flow-segment" d="M 375.9 124.1 A 178 178 0 0 1 375.9 375.9"></path>
-              <path class="network-flow-segment" d="M 375.9 375.9 A 178 178 0 0 1 124.1 375.9"></path>
-              <path class="network-flow-segment" d="M 124.1 375.9 A 178 178 0 0 1 124.1 124.1"></path>
-              <path class="network-flow-segment" d="M 124.1 124.1 A 178 178 0 0 1 375.9 124.1"></path>
+              <path id="network-connection-campo-industria" class="network-flow-segment" data-network-links="campo industria" d="M 375.9 124.1 A 178 178 0 0 1 375.9 375.9"></path>
+              <path id="network-connection-industria-mercados" class="network-flow-segment" data-network-links="industria mercados" d="M 375.9 375.9 A 178 178 0 0 1 124.1 375.9"></path>
+              <path id="network-connection-mercados-tecnologia" class="network-flow-segment" data-network-links="mercados tecnologia" d="M 124.1 375.9 A 178 178 0 0 1 124.1 124.1"></path>
+              <path id="network-connection-tecnologia-campo" class="network-flow-segment" data-network-links="tecnologia campo" d="M 124.1 124.1 A 178 178 0 0 1 375.9 124.1"></path>
+              <circle class="network-flow-dot" r="3.5">
+                <animateMotion dur="22s" repeatCount="indefinite"><mpath href="#network-connection-campo-industria"></mpath></animateMotion>
+              </circle>
+              <circle class="network-flow-dot" r="3.5">
+                <animateMotion dur="22s" begin="-5.5s" repeatCount="indefinite"><mpath href="#network-connection-industria-mercados"></mpath></animateMotion>
+              </circle>
+              <circle class="network-flow-dot" r="3.5">
+                <animateMotion dur="22s" begin="-11s" repeatCount="indefinite"><mpath href="#network-connection-mercados-tecnologia"></mpath></animateMotion>
+              </circle>
+              <circle class="network-flow-dot" r="3.5">
+                <animateMotion dur="22s" begin="-16.5s" repeatCount="indefinite"><mpath href="#network-connection-tecnologia-campo"></mpath></animateMotion>
+              </circle>
             </svg>
             <div class="network-core" role="img" aria-label="ADS Agro Integrada">
               <span class="network-core-brand">
